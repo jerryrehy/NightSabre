@@ -1,0 +1,11 @@
+build/
+.gradle/
+local.properties
+third_party/watchface-src/
+third_party/font-dl/
+*.apk
+.DS_Store
+.idea/
+*.iml
+__pycache__/
+.venv/

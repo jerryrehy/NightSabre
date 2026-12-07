@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">NightSabre</string>
+  <string name="saber_label">Saber color</string>
+  <string name="aod_label">Always-On data</string>
+  <string name="aod_bottom_label">Always-On bottom</string>
+  <string name="saber_purple">Purple</string>
+  <string name="saber_blue">Blue</string>
+  <string name="saber_turquoise">Turquoise</string>
+  <string name="saber_green">Green</string>
+  <string name="saber_yellow">Yellow</string>
+  <string name="saber_orange">Orange</string>
+  <string name="saber_red">Red</string>
+  <string name="saber_pink">Pink</string>
+  <string name="saber_white">White</string>
+  <string name="saber_dark">Black &amp; white</string>
+  <string name="slot_1_label">Top right</string>
+  <string name="slot_2_label">Bottom right</string>
+  <string name="slot_3_label">Bottom left</string>
+  <string name="slot_4_label">Top left</string>
+  <string name="kind_steps">Steps</string>
+  <string name="kind_heart">Heart rate</string>
+  <string name="kind_weather">Weather</string>
+  <string name="kind_rain">Precipitation</string>
+  <string name="kind_time">Digital time</string>
+  <string name="kind_battery">Battery</string>
+  <string name="kind_date">Date</string>
+  <string name="kind_none">None</string>
+  <string name="aod_bottom">Bottom only (own content)</string>
+  <string name="aod_all">All</string>
+  <string name="aod_none">None</string>
+</resources>

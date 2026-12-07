@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="saber_label">Barva meče</string>
+  <string name="aod_label">Always-On údaje</string>
+  <string name="aod_bottom_label">Always-On dole</string>
+  <string name="saber_purple">Fialová</string>
+  <string name="saber_blue">Modrá</string>
+  <string name="saber_turquoise">Tyrkysová</string>
+  <string name="saber_green">Zelená</string>
+  <string name="saber_yellow">Žlutá</string>
+  <string name="saber_orange">Oranžová</string>
+  <string name="saber_red">Červená</string>
+  <string name="saber_pink">Růžová</string>
+  <string name="saber_white">Bílá</string>
+  <string name="saber_dark">Černobílá</string>
+  <string name="slot_1_label">Vpravo nahoře</string>
+  <string name="slot_2_label">Vpravo dole</string>
+  <string name="slot_3_label">Vlevo dole</string>
+  <string name="slot_4_label">Vlevo nahoře</string>
+  <string name="kind_steps">Kroky</string>
+  <string name="kind_heart">Tep</string>
+  <string name="kind_weather">Počasí</string>
+  <string name="kind_rain">Srážky</string>
+  <string name="kind_time">Digitální čas</string>
+  <string name="kind_battery">Baterie</string>
+  <string name="kind_date">Datum</string>
+  <string name="kind_none">Nic</string>
+  <string name="aod_bottom">Jen dole (vlastní obsah)</string>
+  <string name="aod_all">Všechny</string>
+  <string name="aod_none">Žádné</string>
+</resources>

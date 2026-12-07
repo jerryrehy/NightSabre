@@ -1,0 +1,35 @@
+# Every push: generate, validate and build on Linux (debug-signed), so a broken generator shows up early.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the generator's dependencies
+        run: pip install -r tools/requirements.txt
+
+      - name: Generate, validate and build
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          tools/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightsabre-preview
+          path: previews/overview.png

@@ -1,0 +1,54 @@
+# Pushing a tag like v1.2 builds the signed APK and publishes it as a GitHub Release.
+# Needs repo secrets SIGNING_KEYSTORE_B64 (base64 of the PKCS12 keystore) and SIGNING_PASSWORD.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the generator's dependencies
+        run: pip install -r tools/requirements.txt
+
+      - name: Restore the signing key
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          test -n "$SIGNING_KEYSTORE_B64" || { echo "missing secret SIGNING_KEYSTORE_B64"; exit 1; }
+          echo "$SIGNING_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.p12"
+
+      - name: Generate, validate and build
+        env:
+          SIGNING_KEYSTORE: ${{ runner.temp }}/release.p12
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          VERSION_NAME: ${{ github.ref_name }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          tools/build.sh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          APK="NightSabre-$TAG.apk"
+          cp build/outputs/apk/release/nightsabre-release.apk "$APK"
+          gh release create "$TAG" "$APK" --title "NightSabre $TAG" --generate-notes
